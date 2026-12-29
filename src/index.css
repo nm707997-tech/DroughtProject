@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic stationery palette — calm linen paper, archival ink, bookcloth sage, brass accent */
+:root {
+  --color-desk: #f4f3ee;
+  --color-desk-deep: #eceae2;
+  --color-paper: #fbfaf7;
+  --color-paper-muted: #f0eee7;
+  --color-rule: #dbd8ce;
+  --color-rule-soft: #e6e3da;
+  --color-ink: #1f2421;
+  --color-ink-muted: #535b56;
+  --color-ink-subtle: #666e69;
+  --color-accent: #2e5245;
+  --color-accent-hover: #234136;
+  --color-accent-ink: #fbfaf7;
+  --color-accent-wash: #e1eae5;
+  --color-rest: #3e4e68;
+  --color-rest-wash: #e3e8f0;
+  --color-brass: #8f6a2e;
+  --color-brass-wash: #f2ebdc;
+  --color-danger: #943a3a;
+  --color-danger-wash: #f5e5e5;
+  --paper-shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 8px 24px -12px rgba(31, 36, 33, 0.08);
+  --paper-stack: 0 1px 0 0 #fbfaf7, 0 2px 0 0 #dbd8ce, 0 5px 0 -2px #f7f5f0, 0 6px 0 -2px #d8d5ca, 0 12px 24px -16px rgba(31, 36, 33, 0.14);
+}
+
+.dark {
+  --color-desk: #161a18;
+  --color-desk-deep: #111513;
+  --color-paper: #1e2421;
+  --color-paper-muted: #252c28;
+  --color-rule: #313a35;
+  --color-rule-soft: #27302b;
+  --color-ink: #e9e7e0;
+  --color-ink-muted: #a6afa9;
+  --color-ink-subtle: #8c9690;
+  --color-accent: #7da998;
+  --color-accent-hover: #90baa9;
+  --color-accent-ink: #121815;
+  --color-accent-wash: #23332d;
+  --color-rest: #8da6cc;
+  --color-rest-wash: #232c3a;
+  --color-brass: #c9a66b;
+  --color-brass-wash: #2e291f;
+  --color-danger: #d48282;
+  --color-danger-wash: #342121;
+  --paper-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+  --paper-stack: 0 1px 0 0 #1e2421, 0 2px 0 0 #313a35, 0 5px 0 -2px #191f1c, 0 6px 0 -2px #2a332e, 0 14px 28px -16px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-desk: var(--color-desk);
+  --color-desk-deep: var(--color-desk-deep);
+  --color-paper: var(--color-paper);
+  --color-paper-muted: var(--color-paper-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-soft: var(--color-rule-soft);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-subtle: var(--color-ink-subtle);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-wash: var(--color-accent-wash);
+  --color-rest: var(--color-rest);
+  --color-rest-wash: var(--color-rest-wash);
+  --color-brass: var(--color-brass);
+  --color-brass-wash: var(--color-brass-wash);
+  --color-danger: var(--color-danger);
+  --color-danger-wash: var(--color-danger-wash);
+  --font-sans: sans-serif;
+  --font-serif: serif;
+  --font-mono: monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-desk);
+    color: var(--color-ink);
+    font-family: sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-desk);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 5%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
+
+.paper-sheet {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--paper-shadow);
+}
+
+.paper-stack {
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  box-shadow: var(--paper-stack);
+}
+
+.paper-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    var(--color-rule-soft) 27px,
+    var(--color-rule-soft) 28px,
+    transparent 28px,
+    transparent 32px
+  );
+  background-position: 0 2px;
+  background-attachment: local;
+  line-height: 32px;
+}
+
+.paper-dotgrid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-ink) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  background-attachment: local;
+}
+
+.tabular-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
